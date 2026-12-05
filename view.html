@@ -73,7 +73,7 @@ body.vw #dc,body.vw #ad,body.vw #trc,body.vw .tools label:has(#yc){display:none}
 .g2{align-items:start}
 .logo{background:#fff!important;width:62px;height:62px;border-radius:18px;box-shadow:0 6px 22px #0006;padding:5px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block}#gate .logo{width:92px;height:92px;padding:8px}
 .ghb{background:#ffffff08;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px;display:grid;gap:10px}.ghb ol{padding-inline-start:20px;line-height:1.9;margin:0;font-size:12.5px}.ghg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.ghg label{display:grid;gap:4px;font-size:12.5px;color:var(--mu)}
-html[data-th=gray]{--bg:#2c3037;--c:#363b44;--c2:#40464f;--tx:#f5f7fa;--mu:#c3cad5}html[data-th=warm]{--bg:#2f2b28;--c:#3b3631;--c2:#47403a;--tx:#f7f4ef;--mu:#cfc6ba}
+html[data-th=gray]{--bg:#2c3037;--c:#363b44;--c2:#40464f;--tx:#f5f7fa;--mu:#c3cad5}html[data-th=warm]{--bg:#2f2b28;--c:#3b3631;--c2:#47403a;--tx:#f7f4ef;--mu:#cfc6ba}[data-th=navy]{--bg:#1e293b;--c:#273449;--c2:#314059;--tx:#e9eef6;--mu:#b3bfd1}
 html[data-th=light]{--bg:#e8ecf0;--c:#ffffff;--c2:#eef1f5;--tx:#1b2430;--mu:#586474;--ln:#0000001c;--gold:#a16207;--cy:#0f766e;--bl:#4f46e5;--rd:#dc2626;--am:#b45309;--gr:#15803d;--or:#c2410c;--pu:#7c3aed;--pk:#be185d;--gy:#64748b;color-scheme:light}
 html[data-th=light] body{background:var(--bg)}html[data-th=light] body::before{display:none}
 html[data-th=light] .card{background:#fff;box-shadow:0 2px 14px #1b243014}html[data-th=light] .card:hover{box-shadow:0 10px 30px #1b243022;border-color:#0f766e55}
@@ -103,27 +103,27 @@ body:not(.vw) .mtabs button[data-s=ok]::after{content:' ✅'}body:not(.vw) .mtab
   <button id="tg" class="sw" aria-label="تبديل الوضع الفاتح والداكن" title="الوضع الفاتح / الداكن"><span>☀️</span><span>🌙</span><i></i></button>
   <label>المبيعات حتى تاريخ<input type="date" id="dt"></label>
   <label>عمود العام الماضي (Target)<select id="yc"></select></label>
-  <label>الخلفية<select id="thm"><option value="">أخضر مزرق هادئ</option><option value="gray">رمادي</option><option value="warm">بني دافئ</option><option value="light">فاتح</option></select></label>
+  <label>الخلفية<select id="thm"><option value="">أخضر مزرق هادئ</option><option value="gray">رمادي</option><option value="warm">بني دافئ</option><option value="navy">كحلي هادئ</option><option value="light">فاتح</option></select></label>
   <label>مؤشر المبيعات<select id="mt"><option value="الإجمالي">الإجمالي (تأمين + مسدد)</option><option value="قيمة الفواتير">قيمة الفواتير</option></select></label>
  </div>
 </div>
 <nav id="mnav" class="mtabs"><button data-p="sales" class="on">📊 المبيعات اليومية<span class="tx" data-d="sales" title="حذف بيانات وسجل المبيعات (بكلمة سر)">🗑️</span></button><button data-p="lens">👓 عمولة العدسات اللاصقة<span class="tx" data-d="lens" title="حذف بيانات وسجل العدسات (بكلمة سر)">🗑️</span></button><button data-p="olens">🔍 عمولة أولينس<span class="tx" data-d="olens" title="حذف بيانات وسجل أولينس (بكلمة سر)">🗑️</span></button><button data-p="frames">🖼️ عمولة الفريمات<span class="tx" data-d="frames" title="حذف بيانات وسجل الفريمات (بكلمة سر)">🗑️</span></button></nav>
-<div id="pg-sales"><div class="card" id="dc" style="margin-bottom:16px"><div class="dcg"><div class="zone" id="zT"><div class="zh"><span class="zn">1</span><div><b>ملف الأهداف (ثابت)</b><small>الأهداف + مبيعات العام الماضي + الشهر الماضي + متوسط 3 شهور</small></div><button class="ic" data-clr="T" title="حذف بيانات هذا الملف">🗑️</button></div>
-  <div class="dz" data-up="1"><div style="font-size:26px">📥</div><b>اسحب الملف هنا أو اضغط للاختيار</b><small>يُرفع مرة واحدة، ويُستبدل عند تغيّر الأهداف شهرياً</small></div>
-  <div class="zf"><span class="pill" id="pT"><i class="dot"></i><span id="sT">...</span></span><button data-lk="T">🔗 ربط لحظي</button></div></div><div class="zone" id="zS"><div class="zh"><span class="zn">2</span><div><b>ملف المبيعات (يومي)</b><small>تفاصيل المبيعات كاملة حتى تاريخ اليوم</small></div><button class="ic" data-clr="S" title="حذف بيانات هذا الملف">🗑️</button></div>
-  <div class="dz" data-up="1"><div style="font-size:26px">📥</div><b>اسحب الملف هنا أو اضغط للاختيار</b><small>يُرفع كل يوم — يتحدث كل شيء فوراً، والتاريخ يُضبط تلقائياً</small></div>
-  <div class="zf"><span class="pill" id="pS"><i class="dot"></i><span id="sS">...</span></span><button data-lk="S">🔗 ربط لحظي</button></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px"><span class="sub">يمكن رفع الملفين معاً: يتم التعرف على كل ملف تلقائياً</span><button id="clrall" class="dg2" data-clr="A">🗑️ مسح كل البيانات والسجل</button></div><input type="file" id="fi" accept=".xls,.xlsx" multiple hidden></div>
-<div class="card" id="emp" style="display:none;text-align:center;padding:50px">📭 لا توجد بيانات حالياً<br><span class="sub">ارفع ملف المبيعات من منطقة التحديث بالأعلى</span></div>
+<div id="pg-sales"><div class="card" id="dc" style="margin-bottom:16px"><div class="dcg"><div class="zone" id="zT"><div class="zh"><span class="zn">1</span><div><b>ملف الأهداف (ثابت)</b></div><button class="ic" data-clr="T" title="حذف بيانات هذا الملف">🗑️</button></div>
+  <div class="dz" data-up="1"><div style="font-size:26px">📥</div><b>اسحب الملف هنا أو اضغط للاختيار</b></div>
+  <div class="zf"><span class="pill" id="pT"><i class="dot"></i><span id="sT">...</span></span><button data-lk="T">🔗 ربط لحظي</button></div></div><div class="zone" id="zS"><div class="zh"><span class="zn">2</span><div><b>ملف المبيعات (يومي)</b></div><button class="ic" data-clr="S" title="حذف بيانات هذا الملف">🗑️</button></div>
+  <div class="dz" data-up="1"><div style="font-size:26px">📥</div><b>اسحب الملف هنا أو اضغط للاختيار</b></div>
+  <div class="zf"><span class="pill" id="pS"><i class="dot"></i><span id="sS">...</span></span><button data-lk="S">🔗 ربط لحظي</button></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px"><button id="clrall" class="dg2" data-clr="A">🗑️ مسح كل البيانات والسجل</button></div><input type="file" id="fi" accept=".xls,.xlsx" multiple hidden></div>
+<div class="card" id="emp" style="display:none;text-align:center;padding:50px">📭 لا توجد بيانات حالياً</div>
 <div id="app"><div id="wr"></div><div class="card" id="ad" style="margin-bottom:16px"><details><summary style="cursor:pointer;font-weight:700;font-size:15px">🔐 روابط المراجعة — ملف مشفّر لكل مدير منطقة (فروعه فقط) + ملف للإدارة (كل المناطق)</summary><div id="adb"></div></details></div><div class="card" id="fl" style="margin-bottom:16px"></div>
 <div class="grid g2">
  <div class="col1"><div class="card gauge"><h3>نسبة تحقيق الهدف الشهري</h3><div id="ga"></div><div class="sts" id="st"></div></div><div class="card gauge"><h3>النسبة المتوقعة بنهاية الشهر</h3><div id="ga2"></div><div class="sts" id="st2"></div></div><div class="grid kpis" id="kp"></div></div>
  <div class="col1"><div class="card"><h3>توزيع طرق الدفع</h3><div class="donut" id="dn"></div></div><div class="card"><h3>🏆 أعلى 10 فروع تحقيقاً</h3><div class="bl" id="tp"></div></div></div>
- <div class="col1"><div class="card"><h3>مدراء المناطق <span class="sub">(اضغط للتصفية)</span></h3><div class="mg" id="mg"></div></div><div class="card"><h3>⚠️ أقل 10 فروع تحقيقاً</h3><div class="bl" id="bt"></div></div></div>
+ <div class="col1"><div class="card"><h3>مدراء المناطق</h3><div class="mg" id="mg"></div></div><div class="card"><h3>⚠️ أقل 10 فروع تحقيقاً</h3><div class="bl" id="bt"></div></div></div>
 </div>
 
 <div class="card" style="margin-bottom:16px"><h3>📊 المتوقع مقابل الشهر الماضي ومتوسط آخر 3 شهور (حسب مدير المنطقة)</h3><div class="grid" id="cm" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))"></div></div>
 <div class="grid g3"><div class="card"><h3>🚀 أعلى نمواً مقابل نفس الشهر من العام الماضي</h3><div class="bl" id="yu"></div></div><div class="card"><h3>🔻 الأكثر تراجعاً مقابل العام الماضي</h3><div class="bl" id="yd"></div></div></div>
-<div class="card" id="trc" style="margin-bottom:16px"><h3>مسار المبيعات التراكمي مقابل المسار المثالي للهدف <span class="sub">(يُسجَّل تلقائياً عند كل تحديث)</span></h3><div id="tr"></div></div>
+<div class="card" id="trc" style="margin-bottom:16px"><h3>مسار المبيعات التراكمي مقابل المسار المثالي للهدف</h3><div id="tr"></div></div>
 <div class="card"><h3>تفاصيل الفروع</h3>
  <div class="tb"><input id="q" placeholder="🔍 ابحث باسم أو رقم الفرع أو المدير..."><button id="rs">إلغاء الفلاتر</button></div>
  <div class="tw"><table><thead id="th"></thead><tbody id="tbd"></tbody></table></div></div>
